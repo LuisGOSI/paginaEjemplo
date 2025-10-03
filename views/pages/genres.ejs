@@ -1,0 +1,24 @@
+<%- include("../templates/encabezado.ejs") %>
+    <%- include("../templates/header.ejs") %>
+        <main class="main-content genre-page">
+            <h2>Explora por Géneros</h2>
+            <p>Encuentra tu próxima película favorita navegando por géneros. Desde la acción más trepidante hasta el
+                drama más
+                conmovedor.</p>
+
+            <div class="genre-list">
+                <% if (genres && genres.length> 0) { %>
+                    <% genres.forEach(genre=> { %>
+                        <a href="/genero/<%= genre.id %>" class="genre-card">
+                            <h3>
+                                <%= genre.name %>
+                            </h3>
+                        </a>
+                        <% }); %>
+                            <% } else { %>
+                                <p class="no-genres">No se pudieron cargar los géneros. Intenta de nuevo más tarde.</p>
+                                <% } %>
+            </div>
+        </main>
+
+        <%- include("../templates/footer.ejs") %>
